@@ -1,11 +1,7 @@
-<script setup>
-import PricingPage from './components/PricingPage.vue'
-</script>
+<script setup></script>
 
 <template>
-  <div>
-    <PricingPage />
-  </div>
+  <router-view></router-view>
 </template>
 
 <style scoped></style>

@@ -55,7 +55,19 @@
             </li>
           </ul>
 
-          <button class="cta-button cta-orange">💬 Beli Sekarang</button>
+          <button
+            class="cta-button cta-orange"
+            @click="
+              handleBeliSekarang(
+                'Paket Starter',
+                'HEMAT',
+                ['Sticker Maker', 'Media Downloader', 'Auto Reply FAQ', '24/7 Active'],
+                'starter',
+              )
+            "
+          >
+            💬 Beli Sekarang
+          </button>
         </div>
 
         <!-- KARTU 2: PAKET PRO (FEATURED) -->
@@ -89,7 +101,24 @@
             </li>
           </ul>
 
-          <button class="cta-button cta-green">💬 Beli Sekarang</button>
+          <button
+            class="cta-button cta-green"
+            @click="
+              handleBeliSekarang(
+                'Paket Pro',
+                'TERPOPULER',
+                [
+                  'Broadcast Blast',
+                  'Product Catalog',
+                  'Order Bot Integration',
+                  'Include All Starter Features',
+                ],
+                'pro',
+              )
+            "
+          >
+            💬 Beli Sekarang
+          </button>
         </div>
 
         <!-- KARTU 3: PAKET ULTIMATE -->
@@ -123,7 +152,24 @@
             </li>
           </ul>
 
-          <button class="cta-button cta-dark">💬 Beli Sekarang</button>
+          <button
+            class="cta-button cta-dark"
+            @click="
+              handleBeliSekarang(
+                'Paket Ultimate',
+                'LENGKAP',
+                [
+                  'Appointment Scheduler',
+                  'Live Agent Handoff',
+                  'Custom Auto Reply Flow',
+                  'Include All Pro Features',
+                ],
+                'ultimate',
+              )
+            "
+          >
+            💬 Beli Sekarang
+          </button>
         </div>
       </div>
 
@@ -158,6 +204,8 @@
 <script setup>
 import { ref, computed } from 'vue'
 
+const emit = defineEmits(['beli'])
+
 const activeDuration = ref('7 Hari')
 
 // Pricing data based on duration
@@ -182,6 +230,20 @@ const priceData = {
 // Function to get price based on package and active duration
 const getPrice = (packageType) => {
   return priceData[packageType][activeDuration.value]
+}
+
+const handleBeliSekarang = (nama, badge, fitur, type) => {
+  // Parse the price to integer for checkout
+  const rawPrice = getPrice(type)
+  const numericPrice = parseInt(rawPrice.replace(/[^0-9]/g, ''), 10)
+
+  emit('beli', {
+    nama,
+    durasi: activeDuration.value,
+    harga: numericPrice,
+    badge,
+    fitur,
+  })
 }
 </script>
 

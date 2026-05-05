@@ -1,3 +1,5 @@
+@import 'tailwindcss';
+
 /* Global CSS Reset */
 * {
   margin: 0;
@@ -21,6 +23,10 @@ body {
   overflow-x: hidden;
   scrollbar-width: none;
   -ms-overflow-style: none;
+  font-family: 'Inter', sans-serif;
+  background-color: #f8f9fa;
+  color: #111827;
+  -webkit-font-smoothing: antialiased;
 }
 
 html::-webkit-scrollbar,
